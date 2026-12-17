@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard — Copper Crema POS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+:root{--copper:#D97706;--copper-dark:#B45309;--copper-light:#FEF3C7;--teal:#0F766E;--teal-dark:#0D5C75;--teal-light:#F0FDFA;--bean:#4A2E18;--slate:#111827;--canvas:#FAF8F5;--border:#E7E5E4;--success-bg:#ECFDF5;--success-text:#047857;--warning-bg:#FFFBEB;--warning-text:#B45309;--danger-bg:#FEF2F2;--danger-text:#B91C1C;--info-bg:#ECFEFF;--info-text:#0E7490;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--canvas);color:var(--slate);}
+a{text-decoration:none;color:inherit;}
+svg{flex-shrink:0;}
+.app{display:flex;min-height:100vh;}
+.sidebar{width:230px;flex-shrink:0;background:var(--slate);color:#fff;display:flex;flex-direction:column;padding:18px 0;transition:width .15s ease;position:relative;}
+.sidebar.collapsed{width:64px;}
+.brand{display:flex;align-items:center;gap:8px;padding:0 14px 18px;border-bottom:1px solid #1F2937;margin-bottom:8px;}
+.sidebar.collapsed .brand{padding:0 10px 18px;justify-content:center;}
+.brand-logo{width:28px;height:28px;border-radius:50%;object-fit:contain;background:#fff;flex-shrink:0;}
+.label{white-space:nowrap;overflow:hidden;}
+.sidebar.collapsed .label{display:none;}
+.t1{font-weight:800;font-size:14px;letter-spacing:-.01em;}
+.t2{font-size:10px;color:#9CA3AF;text-transform:uppercase;letter-spacing:.07em;}
+.hamburger-btn{margin-left:auto;background:none;border:none;color:#9CA3AF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:5px;border-radius:6px;flex-shrink:0;}
+.hamburger-btn:hover{color:#fff;background:#1F2937;}
+.sidebar.collapsed .hamburger-btn{margin-left:0;margin-top:8px;}
+.nav-link{display:flex;align-items:center;gap:12px;padding:10px 20px;color:#9CA3AF;font-size:13.5px;font-weight:500;border-left:3px solid transparent;}
+.sidebar.collapsed .nav-link{justify-content:center;padding:12px 0;}
+.nav-link:hover{background:#1F2937;color:#fff;}
+.nav-link.active{background:#1F2937;color:#fff;border-left-color:var(--copper);}
+.nav-group{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#6B7280;padding:16px 20px 6px;}
+.pill{background:#B45309;color:#fff;font-size:11px;padding:1px 7px;border-radius:999px;font-weight:700;margin-left:auto;}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;}
+.topbar{height:60px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;flex-shrink:0;}
+.who{display:flex;align-items:center;gap:10px;font-size:13.5px;}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;}
+.content{padding:28px;flex:1;overflow:auto;}
+.head-row{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px;}
+h1.page-title{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;}
+.subtitle{color:#6B7280;font-size:13.5px;margin:0;}
+.pills{display:flex;gap:6px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:4px;}
+.tpill{padding:7px 14px;font-size:13px;font-weight:600;border-radius:7px;color:#57534E;cursor:pointer;}
+.tpill.active{background:var(--slate);color:#fff;}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:22px;}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 1px 3px rgba(74,46,24,.05),0 4px 12px rgba(74,46,24,.04);}
+.kpi{padding:18px 20px;}
+.kpi .lbl{font-size:12.5px;color:#78716C;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.kpi .num{font-family:'Roboto Mono',monospace;font-weight:800;font-size:28px;letter-spacing:-.01em;}
+.kpi .sub{font-size:12px;color:#A8A29E;margin-top:4px;}
+.kpi.warn .num{color:var(--warning-text);}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start;}
+.card-pad{padding:20px 22px;}
+.card h3{font-size:15px;font-weight:700;margin:0 0 18px;}
+.chart{display:flex;align-items:flex-end;gap:14px;height:180px;padding:0 4px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.bar{width:100%;max-width:38px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#F59E0B,#B45309);}
+.bar-day{font-size:12px;color:#78716C;font-weight:600;}
+.leader-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F1F0EF;}
+.leader-row:last-child{border-bottom:none;}
+.rank{width:26px;height:26px;border-radius:7px;background:var(--copper-light);color:#92400E;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.leader-name{font-weight:600;font-size:13.5px;}
+.leader-cat{font-size:12px;color:#A8A29E;}
+.leader-val{text-align:right;font-family:'Roboto Mono',monospace;font-weight:700;font-size:13.5px;color:var(--teal-dark);}
+.leader-units{font-size:11.5px;color:#A8A29E;text-align:right;}
+.cat-row{margin-bottom:14px;}
+.cat-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+.cat-top b{font-weight:600;}
+.cat-bar-bg{height:8px;background:#F1F0EF;border-radius:999px;overflow:hidden;}
+.cat-bar-fill{height:100%;border-radius:999px;}
+</style>
+</helmet>
+
+<div class="app">
+  <div class="sidebar {{sidebarCls}}">
+    <div class="brand"><img class="brand-logo" src="/_blob/09c41b5918f75b9b461f3017ab4db0fa"><div class="label"><div class="t1">COPPER CREMA</div><div class="t2">Coffee &amp; Roastery</div></div><button class="hamburger-btn" onClick="{{toggleNav}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+    <a class="nav-link active" href="Dashboard.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span class="label">Dashboard</span></a>
+    <div class="nav-group label">Catalog</div>
+    <a class="nav-link" href="Catalog.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/></svg><span class="label">Products &amp; Categories</span></a>
+    <a class="nav-link" href="Inventory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="label">Inventory</span><span class="pill label">3</span></a>
+    <a class="nav-link" href="Suppliers.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3z"/><path d="M14 11h4l3 3v1h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg><span class="label">Suppliers &amp; POs</span></a>
+    <div class="nav-group label">Sales</div>
+    <a class="nav-link" href="POS.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22Z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg><span class="label">POS Terminal</span></a>
+    <a class="nav-link" href="SalesHistory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v3h8V3M8 10h8M8 14h8M8 18h5"/></svg><span class="label">Sales History</span></a>
+    <a class="nav-link" href="Customers.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg><span class="label">Customers</span></a>
+    <div class="nav-group label">Admin</div>
+    <a class="nav-link" href="Staff.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 21c0-3.5 2.6-6 6-6s6 2.5 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6"/><path d="M21 21c0-3-2-5-4.5-5.5"/></svg><span class="label">Staff</span></a>
+    <a class="nav-link" href="Settings.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.4 7.4 0 0 0 0-2l2-1.5-2-3.4-2.3.6a7.6 7.6 0 0 0-1.7-1l-.4-2.4h-4l-.4 2.4a7.6 7.6 0 0 0-1.7 1l-2.3-.6-2 3.4L6.6 11a7.4 7.4 0 0 0 0 2l-2 1.5 2 3.4 2.3-.6a7.6 7.6 0 0 0 1.7 1l.4 2.4h4l.4-2.4a7.6 7.6 0 0 0 1.7-1l2.3.6 2-3.4Z"/></svg><span class="label">Store Settings</span></a>
+    <a class="nav-link" href="Main.dc.html" style="margin-top:auto;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span class="label">Logout</span></a>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <div style="font-weight:700;font-size:15px;">Analytics &amp; Reports</div>
+      <div class="who"><div class="avatar">AD</div><div><div style="font-weight:600;">Alex Dizon</div><div style="font-size:11.5px;color:#9CA3AF;">Administrator</div></div></div>
+    </div>
+    <div class="content">
+      <div class="head-row">
+        <div>
+          <h1 class="page-title">Good morning, Alex ☀️</h1>
+          <p class="subtitle">Here's how Copper Crema is performing.</p>
+        </div>
+        <div class="pills">
+          <div class="tpill">Today</div>
+          <div class="tpill active">Last 7 Days</div>
+          <div class="tpill">This Month</div>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="card kpi"><div class="lbl">Today's Revenue</div><div class="num">₱1,482.50</div><div class="sub">114 completed orders</div></div>
+        <div class="card kpi"><div class="lbl">Today's Orders</div><div class="num">114</div><div class="sub">+12% vs yesterday</div></div>
+        <a href="Inventory.dc.html" style="text-decoration:none;">
+        <div class="card kpi warn"><div class="lbl">Low Stock Alerts</div><div class="num">3</div><div class="sub">Click to review inventory →</div></div>
+        </a>
+        <div class="card kpi"><div class="lbl">Active Menu Items</div><div class="num">42</div><div class="sub">Across 5 categories</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card card-pad">
+          <h3>7-Day Sales Revenue Trend</h3>
+          <div class="chart">
+            <div class="bar-col"><div class="bar" style="height:58%;"></div><div class="bar-day">Thu</div></div>
+            <div class="bar-col"><div class="bar" style="height:70%;"></div><div class="bar-day">Fri</div></div>
+            <div class="bar-col"><div class="bar" style="height:94%;"></div><div class="bar-day">Sat</div></div>
+            <div class="bar-col"><div class="bar" style="height:100%;background:linear-gradient(180deg,#0F766E,#0D5C75);"></div><div class="bar-day">Sun</div></div>
+            <div class="bar-col"><div class="bar" style="height:40%;"></div><div class="bar-day">Mon</div></div>
+            <div class="bar-col"><div class="bar" style="height:52%;"></div><div class="bar-day">Tue</div></div>
+            <div class="bar-col"><div class="bar" style="height:63%;"></div><div class="bar-day">Wed</div></div>
+          </div>
+          <p style="font-size:12px;color:#A8A29E;margin:14px 0 0;">Sunday brunch rush — ₱2,040 across 148 orders.</p>
+        </div>
+        <div class="card card-pad">
+          <h3>Top 5 Best-Selling Products</h3>
+          <div class="leader-row"><div class="rank">#1</div><div style="flex:1;"><div class="leader-name">Vanilla Oat Flat White</div><div class="leader-cat">Hot Espresso &amp; Brews</div></div><div><div class="leader-val">₱1,012.00</div><div class="leader-units">184 cups</div></div></div>
+          <div class="leader-row"><div class="rank">#2</div><div style="flex:1;"><div class="leader-name">Cold Brew 16oz</div><div class="leader-cat">Cold &amp; Iced Beverages</div></div><div><div class="leader-val">₱674.50</div><div class="leader-units">142 cups</div></div></div>
+          <div class="leader-row"><div class="rank">#3</div><div style="flex:1;"><div class="leader-name">Almond Croissant</div><div class="leader-cat">Artisan Bakery</div></div><div><div class="leader-val">₱416.50</div><div class="leader-units">98 pcs</div></div></div>
+          <div class="leader-row"><div class="rank">#4</div><div style="flex:1;"><div class="leader-name">Signature Blend 250g</div><div class="leader-cat">Retail Beans &amp; Merch</div></div><div><div class="leader-val">₱612.00</div><div class="leader-units">34 bags</div></div></div>
+          <div class="leader-row"><div class="rank">#5</div><div style="flex:1;"><div class="leader-name">Sourdough Panini</div><div class="leader-cat">All-Day Sandwiches</div></div><div><div class="leader-val">₱238.00</div><div class="leader-units">28 pcs</div></div></div>
+        </div>
+      </div>
+
+      <div class="card card-pad" style="margin-top:18px;">
+        <h3>Category Sales Share (Last 30 Days)</h3>
+        <div class="cat-row"><div class="cat-top"><b>Hot Espresso &amp; Brews</b><span>42%</span></div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:42%;background:#D97706;"></div></div></div>
+        <div class="cat-row"><div class="cat-top"><b>Cold &amp; Iced Beverages</b><span>27%</span></div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:27%;background:#0F766E;"></div></div></div>
+        <div class="cat-row"><div class="cat-top"><b>Artisan Bakery &amp; Pastries</b><span>16%</span></div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:16%;background:#4A2E18;"></div></div></div>
+        <div class="cat-row"><div class="cat-top"><b>Retail Beans &amp; Merch</b><span>11%</span></div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:11%;background:#78716C;"></div></div></div>
+        <div class="cat-row"><div class="cat-top"><b>All-Day Sandwiches &amp; Bites</b><span>4%</span></div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:4%;background:#D6D3D1;"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const collapsed = !!this.state.navCollapsed;
+    return {
+      sidebarCls: collapsed ? 'collapsed' : '',
+      navCollapsed: collapsed,
+      navNotCollapsed: !collapsed,
+      toggleNav: () => this.setState({ navCollapsed: !collapsed }),
+    };
+  }
+}
+</script>
+</body>
+</html>

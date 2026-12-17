@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: copper-crema-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-copper_crema}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-copper_crema_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-copper_crema_pos}
+    ports:
+      - "${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - copper_crema_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-copper_crema} -d ${POSTGRES_DB:-copper_crema_pos}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: copper-crema-backend
+    restart: unless-stopped
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      NODE_ENV: production
+      PORT: 4500
+      DATABASE_URL: postgresql://${POSTGRES_USER:-copper_crema}:${POSTGRES_PASSWORD:-copper_crema_dev_password}@postgres:5432/${POSTGRES_DB:-copper_crema_pos}
+      FRONTEND_ORIGIN: http://localhost:${WEB_PORT:-4501}
+      JWT_SECRET: ${JWT_SECRET:-copper_crema_dev_jwt_secret_key_2026_super_secure!}
+    ports:
+      - "${API_PORT:-4500}:4500"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4500/api/health').then(r => r.ok ? process.exit(0) : process.exit(1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: copper-crema-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-4501}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  copper_crema_pgdata:

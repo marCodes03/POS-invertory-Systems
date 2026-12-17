@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Suppliers — Copper Crema POS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+:root{--copper:#D97706;--teal:#0F766E;--teal-dark:#0D5C75;--slate:#111827;--canvas:#FAF8F5;--border:#E7E5E4;--success-bg:#ECFDF5;--success-text:#047857;--info-bg:#ECFEFF;--info-text:#0E7490;--muted-bg:#F1F0EF;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--canvas);color:var(--slate);}
+a{text-decoration:none;color:inherit;}
+svg{flex-shrink:0;}
+.app{display:flex;min-height:100vh;}
+.sidebar{width:230px;flex-shrink:0;background:var(--slate);color:#fff;display:flex;flex-direction:column;padding:18px 0;transition:width .15s ease;position:relative;}
+.sidebar.collapsed{width:64px;}
+.brand{display:flex;align-items:center;gap:10px;padding:0 20px 18px;border-bottom:1px solid #1F2937;margin-bottom:8px;}
+.sidebar.collapsed .brand{padding:0 0 18px;justify-content:center;}
+.brand-logo{width:28px;height:28px;border-radius:50%;object-fit:contain;background:#fff;flex-shrink:0;}
+.label{white-space:nowrap;overflow:hidden;}
+.sidebar.collapsed .label{display:none;}
+.t1{font-weight:800;font-size:14px;}
+.t2{font-size:10px;color:#9CA3AF;text-transform:uppercase;letter-spacing:.07em;}
+.nav-link{display:flex;align-items:center;gap:12px;padding:10px 20px;color:#9CA3AF;font-size:13.5px;font-weight:500;border-left:3px solid transparent;}
+.sidebar.collapsed .nav-link{justify-content:center;padding:12px 0;}
+.nav-link:hover{background:#1F2937;color:#fff;}
+.nav-link.active{background:#1F2937;color:#fff;border-left-color:var(--copper);}
+.nav-group{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#6B7280;padding:16px 20px 6px;}
+.pill{background:#B45309;color:#fff;font-size:11px;padding:1px 7px;border-radius:999px;font-weight:700;margin-left:auto;}
+.hamburger-btn{margin-left:auto;background:none;border:none;color:#9CA3AF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:5px;border-radius:6px;flex-shrink:0;}
+.hamburger-btn:hover{color:#fff;background:#1F2937;}
+.sidebar.collapsed .hamburger-btn{margin-left:0;margin-top:8px;}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;}
+.topbar{height:60px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;flex-shrink:0;}
+.who{display:flex;align-items:center;gap:10px;font-size:13.5px;}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;}
+.content{padding:28px;flex:1;overflow:auto;}
+h1.page-title{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;}
+.subtitle{color:#6B7280;font-size:13.5px;margin:0 0 20px;}
+.tabs{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid var(--border);}
+.tab{padding:10px 4px;margin-right:22px;font-size:14px;font-weight:600;color:#A8A29E;border-bottom:2px solid transparent;cursor:pointer;}
+.tab.active{color:var(--slate);border-bottom-color:var(--copper);}
+.toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;justify-content:space-between;}
+.input{padding:10px 12px;border:1px solid #D6D3D1;border-radius:8px;font-size:13.5px;background:#fff;}
+.btn{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px;padding:10px 16px;border-radius:8px;border:none;cursor:pointer;}
+.btn-primary{background:linear-gradient(180deg,#F59E0B 0%,#D97706 60%,#B45309 100%);color:#fff;}
+.btn-outline{background:#fff;border:1px solid #D6D3D1;color:#374151;}
+.btn-sm{padding:6px 10px;font-size:12px;}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 1px 3px rgba(74,46,24,.05);overflow:hidden;}
+table{width:100%;border-collapse:collapse;}
+th{text-align:left;font-size:11.5px;color:#78716C;text-transform:uppercase;letter-spacing:.03em;padding:12px 16px;border-bottom:1px solid var(--border);background:#FAFAF9;}
+td{padding:12px 16px;font-size:13.5px;border-bottom:1px solid #F1F0EF;}
+tr:last-child td{border-bottom:none;}
+.pono{font-family:'Roboto Mono',monospace;font-size:12.5px;}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;}
+.badge-success{background:var(--success-bg);color:var(--success-text);}
+.badge-info{background:var(--info-bg);color:var(--info-text);}
+.badge-muted{background:var(--muted-bg);color:#78716C;}
+.drawer-overlay{position:fixed;inset:0;background:rgba(17,24,39,.4);z-index:50;}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:480px;max-width:94vw;background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.1);z-index:51;overflow:auto;display:flex;flex-direction:column;}
+.drawer-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.drawer-head h2{font-size:17px;margin:0;}
+.drawer-body{padding:20px 24px;font-size:13.5px;flex:1;overflow:auto;}
+.drawer-actions{display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid var(--border);flex-shrink:0;}
+.icon-btn{background:none;border:none;cursor:pointer;color:#9CA3AF;display:flex;}
+.frow{margin-bottom:14px;}
+.frow label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;}
+.frow .input{width:100%;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.po-line{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px;}
+.po-line .input{width:100%;}
+.po-total{text-align:right;font-weight:800;font-size:17px;font-family:'Roboto Mono',monospace;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+.confirm-box{background:#FFFBEB;border-radius:8px;padding:14px;font-size:13px;margin-top:10px;display:flex;gap:10px;align-items:flex-start;color:#92400E;}
+.req{color:#DC2626;margin-left:2px;}
+.icon-rm{background:none;border:1px solid #D6D3D1;border-radius:6px;cursor:pointer;color:#78716C;display:flex;align-items:center;justify-content:center;width:34px;height:34px;}
+</style>
+</helmet>
+
+<div class="app">
+  <div class="sidebar {{sidebarCls}}">
+    <div class="brand"><img class="brand-logo" src="/_blob/09c41b5918f75b9b461f3017ab4db0fa"><div class="label"><div class="t1">COPPER CREMA</div><div class="t2">Coffee &amp; Roastery</div></div><button class="hamburger-btn" onClick="{{toggleNav}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+    <a class="nav-link" href="Dashboard.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span class="label">Dashboard</span></a>
+    <div class="nav-group label">Catalog</div>
+    <a class="nav-link" href="Catalog.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/></svg><span class="label">Products &amp; Categories</span></a>
+    <a class="nav-link" href="Inventory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="label">Inventory</span><span class="pill label">3</span></a>
+    <a class="nav-link active" href="Suppliers.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3z"/><path d="M14 11h4l3 3v1h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg><span class="label">Suppliers &amp; POs</span></a>
+    <div class="nav-group label">Sales</div>
+    <a class="nav-link" href="POS.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22Z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg><span class="label">POS Terminal</span></a>
+    <a class="nav-link" href="SalesHistory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v3h8V3M8 10h8M8 14h8M8 18h5"/></svg><span class="label">Sales History</span></a>
+    <a class="nav-link" href="Customers.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg><span class="label">Customers</span></a>
+    <div class="nav-group label">Admin</div>
+    <a class="nav-link" href="Staff.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 21c0-3.5 2.6-6 6-6s6 2.5 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6"/><path d="M21 21c0-3-2-5-4.5-5.5"/></svg><span class="label">Staff</span></a>
+    <a class="nav-link" href="Settings.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.4 7.4 0 0 0 0-2l2-1.5-2-3.4-2.3.6a7.6 7.6 0 0 0-1.7-1l-.4-2.4h-4l-.4 2.4a7.6 7.6 0 0 0-1.7 1l-2.3-.6-2 3.4L6.6 11a7.4 7.4 0 0 0 0 2l-2 1.5 2 3.4 2.3-.6a7.6 7.6 0 0 0 1.7 1l.4 2.4h4l.4-2.4a7.6 7.6 0 0 0 1.7-1l2.3.6 2-3.4Z"/></svg><span class="label">Store Settings</span></a>
+    <a class="nav-link" href="Main.dc.html" style="margin-top:auto;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span class="label">Logout</span></a>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <div style="font-weight:700;font-size:15px;">Supplier &amp; Procurement</div>
+      <div class="who"><div class="avatar">AD</div><div><div style="font-weight:600;">Alex Dizon</div><div style="font-size:11.5px;color:#9CA3AF;">Administrator</div></div></div>
+    </div>
+    <div class="content">
+      <h1 class="page-title">Suppliers &amp; Purchase Orders</h1>
+      <p class="subtitle">Vendor directory and the stock-inflow side of the inventory lifecycle.</p>
+
+      <div class="tabs">
+        <div class="tab {{tabPOCls}}" onClick="{{showPO}}">Purchase Orders</div>
+        <div class="tab {{tabSupCls}}" onClick="{{showSup}}">Supplier Directory</div>
+      </div>
+
+      <sc-if value="{{isPO}}" hint-placeholder-val="{{true}}">
+      <div>
+        <div class="toolbar">
+          <select class="input"><option>All Statuses</option><option>Pending</option><option>Received</option><option>Cancelled</option></select>
+          <button class="btn btn-primary" onClick="{{openCreatePO}}">+ Create Purchase Order</button>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>PO Number</th><th>Supplier</th><th>Items</th><th>Total Cost</th><th>Status</th><th>Created</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="pono">PO-20261106-0004</td><td>Highland Green Bean Importers</td><td>2</td><td>₱340.00</td><td><span class="badge badge-info">Pending</span></td><td>2026-11-06</td><td><button class="btn btn-outline btn-sm" onClick="{{openReceive}}">Receive Shipment</button></td></tr>
+              <tr><td class="pono">PO-20261103-0003</td><td>Dairy Fresh Local Co-op</td><td>1</td><td>₱96.00</td><td><span class="badge badge-success">Received</span></td><td>2026-11-03</td><td><button class="btn btn-outline btn-sm" disabled>Received</button></td></tr>
+              <tr><td class="pono">PO-20261028-0002</td><td>Highland Green Bean Importers</td><td>3</td><td>₱512.50</td><td><span class="badge badge-success">Received</span></td><td>2026-10-28</td><td><button class="btn btn-outline btn-sm" disabled>Received</button></td></tr>
+              <tr><td class="pono">PO-20261020-0001</td><td>Commissary Packaging Supply</td><td>1</td><td>₱88.00</td><td><span class="badge badge-muted">Cancelled</span></td><td>2026-10-20</td><td><button class="btn btn-outline btn-sm" disabled>Cancelled</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{isSup}}" hint-placeholder-val="{{false}}">
+      <div>
+        <div class="toolbar" style="justify-content:flex-end;">
+          <button class="btn btn-primary" onClick="{{openAddSupplier}}">+ Add Supplier</button>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Company Name</th><th>Contact Person</th><th>Phone</th><th>Email</th><th>Active POs</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Highland Green Bean Importers &amp; Roasting Supply</td><td>Marcus Vance</td><td>(555) 789-ROAST</td><td>orders@highlandroastsupply.com</td><td>1</td><td><span class="badge badge-success">Active</span></td></tr>
+              <tr><td>Dairy Fresh Local Co-op</td><td>Lena Ortiz</td><td>(555) 442-MILK</td><td>lena@dairyfreshcoop.com</td><td>0</td><td><span class="badge badge-success">Active</span></td></tr>
+              <tr><td>Commissary Packaging Supply</td><td>Tom Reyes</td><td>(555) 310-CUPS</td><td>tom@commissarypack.com</td><td>0</td><td><span class="badge badge-success">Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+
+<sc-if value="{{showCreatePO}}" hint-placeholder-val="{{false}}">
+<div class="drawer-overlay" onClick="{{closeModal}}"></div>
+<div class="drawer">
+  <div class="drawer-head"><h2>Create Purchase Order</h2><button class="icon-btn" onClick="{{closeModal}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="drawer-body">
+    <div class="frow"><label>Supplier<span class="req">*</span></label><select class="input"><option>Highland Green Bean Importers &amp; Roasting Supply</option><option>Dairy Fresh Local Co-op</option><option>Commissary Packaging Supply</option></select></div>
+    <label style="display:block;font-size:12.5px;font-weight:600;margin-bottom:8px;">Line Items<span class="req">*</span></label>
+    <div class="po-line"><select class="input"><option>Signature Blend 250g (Green Beans)</option></select><input class="input" placeholder="Qty" value="20"><input class="input" placeholder="Unit Cost" value="9.40"><div style="font-family:'Roboto Mono',monospace;font-weight:700;">₱188.00</div><button class="icon-rm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="po-line"><select class="input"><option>Colombian Geisha 250g (Green Beans)</option></select><input class="input" placeholder="Qty" value="16"><input class="input" placeholder="Unit Cost" value="9.50"><div style="font-family:'Roboto Mono',monospace;font-weight:700;">₱152.00</div><button class="icon-rm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <button class="btn btn-outline btn-sm" style="margin-top:4px;">+ Add Line Item</button>
+    <div class="po-total">Total Cost: ₱340.00</div>
+    <div class="frow" style="margin-top:14px;"><label>Notes (optional)</label><input class="input" placeholder="Delivery instructions..."></div>
+  </div>
+  <div class="drawer-actions">
+    <button class="btn btn-outline" onClick="{{closeModal}}">Cancel</button>
+    <button class="btn btn-primary" onClick="{{closeModal}}">Save as Pending</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{showReceive}}" hint-placeholder-val="{{false}}">
+<div class="drawer-overlay" onClick="{{closeModal}}"></div>
+<div class="drawer" style="width:440px;">
+  <div class="drawer-head"><h2>Receive Shipment — PO-20261106-0004</h2><button class="icon-btn" onClick="{{closeModal}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="drawer-body">
+    <p style="font-size:13.5px;color:#57534E;margin-top:0;">Confirm receipt of delivery from <b>Highland Green Bean Importers</b>. This will increase on-hand stock and update cost prices.</p>
+    <table style="width:100%;margin:14px 0;">
+      <thead><tr><th style="font-size:11.5px;color:#78716C;text-align:left;padding:6px 0;">Product</th><th style="font-size:11.5px;color:#78716C;text-align:right;padding:6px 0;">Qty</th><th style="font-size:11.5px;color:#78716C;text-align:right;padding:6px 0;">Unit Cost</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:6px 0;font-size:13px;">Signature Blend 250g</td><td style="text-align:right;font-family:'Roboto Mono',monospace;">20</td><td style="text-align:right;font-family:'Roboto Mono',monospace;">₱9.40</td></tr>
+        <tr><td style="padding:6px 0;font-size:13px;">Colombian Geisha 250g</td><td style="text-align:right;font-family:'Roboto Mono',monospace;">16</td><td style="text-align:right;font-family:'Roboto Mono',monospace;">₱9.50</td></tr>
+      </tbody>
+    </table>
+    <div class="confirm-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span>Confirm receipt of delivery for PO-20261106-0004? This will add items to inventory and cannot be undone.</span></div>
+  </div>
+  <div class="drawer-actions">
+    <button class="btn btn-outline" onClick="{{closeModal}}">Cancel</button>
+    <button class="btn btn-primary" onClick="{{closeModal}}">Confirm &amp; Receive</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{showAddSupplier}}" hint-placeholder-val="{{false}}">
+<div class="drawer-overlay" onClick="{{closeModal}}"></div>
+<div class="drawer" style="width:440px;">
+  <div class="drawer-head"><h2>Add Supplier</h2><button class="icon-btn" onClick="{{closeModal}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="drawer-body">
+    <div class="frow"><label>Company Name<span class="req">*</span></label><input class="input" placeholder="e.g. Highland Green Bean Importers"></div>
+    <div class="two-col">
+      <div class="frow"><label>Contact Person</label><input class="input" placeholder="Optional"></div>
+      <div class="frow"><label>Phone<span class="req">*</span></label><input class="input" placeholder="Required"></div>
+    </div>
+    <div class="frow"><label>Email</label><input class="input" placeholder="Optional"></div>
+    <div class="frow"><label>Address</label><input class="input" placeholder="Optional"></div>
+  </div>
+  <div class="drawer-actions">
+    <button class="btn btn-outline" onClick="{{closeModal}}">Cancel</button>
+    <button class="btn btn-primary" onClick="{{closeModal}}">Save Supplier</button>
+  </div>
+</div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tab = this.state.tab || 'po';
+    const collapsed = !!this.state.navCollapsed;
+    return {
+      sidebarCls: collapsed ? 'collapsed' : '',
+      navCollapsed: collapsed,
+      navNotCollapsed: !collapsed,
+      toggleNav: () => this.setState({ navCollapsed: !collapsed }),
+      isPO: tab === 'po',
+      isSup: tab === 'sup',
+      tabPOCls: tab === 'po' ? 'active' : '',
+      tabSupCls: tab === 'sup' ? 'active' : '',
+      showPO: () => this.setState({ tab: 'po' }),
+      showSup: () => this.setState({ tab: 'sup' }),
+      showCreatePO: !!this.state.showCreatePO,
+      showReceive: !!this.state.showReceive,
+      showAddSupplier: !!this.state.showAddSupplier,
+      openCreatePO: () => this.setState({ showCreatePO: true }),
+      openReceive: () => this.setState({ showReceive: true }),
+      openAddSupplier: () => this.setState({ showAddSupplier: true }),
+      closeModal: () => this.setState({ showCreatePO: false, showReceive: false, showAddSupplier: false }),
+      stop: (e) => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>

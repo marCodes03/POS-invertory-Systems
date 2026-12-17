@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inventory — Copper Crema POS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+:root{--copper:#D97706;--copper-dark:#B45309;--copper-light:#FEF3C7;--teal:#0F766E;--teal-dark:#0D5C75;--bean:#4A2E18;--slate:#111827;--canvas:#FAF8F5;--border:#E7E5E4;--success-bg:#ECFDF5;--success-text:#047857;--warning-bg:#FFFBEB;--warning-text:#B45309;--danger-bg:#FEF2F2;--danger-text:#B91C1C;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--canvas);color:var(--slate);}
+a{text-decoration:none;color:inherit;}
+svg{flex-shrink:0;}
+.app{display:flex;min-height:100vh;}
+.sidebar{width:230px;flex-shrink:0;background:var(--slate);color:#fff;display:flex;flex-direction:column;padding:18px 0;transition:width .15s ease;position:relative;}
+.sidebar.collapsed{width:64px;}
+.brand{display:flex;align-items:center;gap:8px;padding:0 14px 18px;border-bottom:1px solid #1F2937;margin-bottom:8px;}
+.sidebar.collapsed .brand{padding:0 10px 18px;justify-content:center;}
+.brand-logo{width:28px;height:28px;border-radius:50%;object-fit:contain;background:#fff;flex-shrink:0;}
+.label{white-space:nowrap;overflow:hidden;}
+.sidebar.collapsed .label{display:none;}
+.t1{font-weight:800;font-size:14px;letter-spacing:-.01em;}
+.t2{font-size:10px;color:#9CA3AF;text-transform:uppercase;letter-spacing:.07em;}
+.hamburger-btn{margin-left:auto;background:none;border:none;color:#9CA3AF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:5px;border-radius:6px;flex-shrink:0;}
+.hamburger-btn:hover{color:#fff;background:#1F2937;}
+.sidebar.collapsed .hamburger-btn{margin-left:0;margin-top:8px;}
+.nav-link{display:flex;align-items:center;gap:12px;padding:10px 20px;color:#9CA3AF;font-size:13.5px;font-weight:500;border-left:3px solid transparent;}
+.sidebar.collapsed .nav-link{justify-content:center;padding:12px 0;}
+.nav-link:hover{background:#1F2937;color:#fff;}
+.nav-link.active{background:#1F2937;color:#fff;border-left-color:var(--copper);}
+.nav-group{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#6B7280;padding:16px 20px 6px;}
+.pill{background:#B45309;color:#fff;font-size:11px;padding:1px 7px;border-radius:999px;font-weight:700;margin-left:auto;}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;}
+.topbar{height:60px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;flex-shrink:0;}
+.who{display:flex;align-items:center;gap:10px;font-size:13.5px;}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;}
+.content{padding:28px;flex:1;overflow:auto;}
+h1.page-title{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;}
+.subtitle{color:#6B7280;font-size:13.5px;margin:0 0 20px;}
+.tabs{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid var(--border);}
+.tab{padding:10px 4px;margin-right:22px;font-size:14px;font-weight:600;color:#A8A29E;border-bottom:2px solid transparent;cursor:pointer;}
+.tab.active{color:var(--slate);border-bottom-color:var(--copper);}
+.toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center;}
+.input{padding:10px 12px;border:1px solid #D6D3D1;border-radius:8px;font-size:13.5px;background:#fff;}
+.filter-pill{padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--border);background:#fff;color:#57534E;cursor:pointer;}
+.filter-pill.active{background:var(--slate);color:#fff;border-color:var(--slate);}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 1px 3px rgba(74,46,24,.05);overflow:hidden;}
+table{width:100%;border-collapse:collapse;}
+th{text-align:left;font-size:11.5px;color:#78716C;text-transform:uppercase;letter-spacing:.03em;padding:12px 16px;border-bottom:1px solid var(--border);background:#FAFAF9;}
+td{padding:12px 16px;font-size:13.5px;border-bottom:1px solid #F1F0EF;}
+tr:last-child td{border-bottom:none;}
+.stock-num{font-family:'Roboto Mono',monospace;font-weight:700;}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;}
+.badge-success{background:var(--success-bg);color:var(--success-text);}
+.badge-warning{background:var(--warning-bg);color:var(--warning-text);}
+.badge-danger{background:var(--danger-bg);color:var(--danger-text);}
+.btn{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;padding:8px 14px;border-radius:7px;border:none;cursor:pointer;}
+.btn-outline{background:#fff;border:1px solid #D6D3D1;color:#374151;}
+.plus{color:#059669;font-family:'Roboto Mono',monospace;font-weight:700;}
+.minus{color:#DC2626;font-family:'Roboto Mono',monospace;font-weight:700;}
+.req{color:#DC2626;margin-left:2px;}
+.drawer-overlay{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:50;}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:92vw;background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.12);z-index:51;overflow:auto;display:flex;flex-direction:column;}
+.drawer-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.drawer-head h2{font-size:17px;margin:0;}
+.drawer-body{padding:20px 24px;flex:1;overflow:auto;}
+.icon-btn{background:none;border:none;cursor:pointer;color:#9CA3AF;display:flex;}
+.icon-btn:hover{color:#374151;}
+.curbal{font-size:13px;color:#78716C;margin-bottom:18px;}
+.frow{margin-bottom:14px;}
+.frow label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;color:#374151;}
+.frow .input{width:100%;}
+.drawer-actions{display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid var(--border);flex-shrink:0;}
+.btn-primary{background:linear-gradient(180deg,#F59E0B 0%,#D97706 60%,#B45309 100%);color:#fff;}
+.kebab-wrap{position:relative;display:inline-block;}
+.kebab-btn{background:none;border:none;color:#9CA3AF;cursor:pointer;width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;transition:background .12s,color .12s;}
+.kebab-btn:hover{background:#F1F0EF;color:#374151;}
+.kebab-menu{position:absolute;top:36px;right:0;background:#fff;border:1px solid var(--border);border-radius:9px;box-shadow:0 10px 26px rgba(0,0,0,.14);min-width:184px;z-index:30;overflow:hidden;padding:4px;}
+.kebab-item{padding:9px 10px;font-size:13px;color:#374151;cursor:pointer;display:flex;align-items:center;gap:9px;border-radius:6px;transition:background .12s;}
+.kebab-item:hover{background:#FAFAF9;}
+.kebab-item.danger{color:#DC2626;}
+.kebab-sep{height:1px;background:#F1F0EF;margin:4px 2px;}
+</style>
+</helmet>
+
+<div class="app">
+  <div class="sidebar {{sidebarCls}}">
+    <div class="brand"><img class="brand-logo" src="/_blob/09c41b5918f75b9b461f3017ab4db0fa"><div class="label"><div class="t1">COPPER CREMA</div><div class="t2">Coffee &amp; Roastery</div></div><button class="hamburger-btn" onClick="{{toggleNav}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+    <a class="nav-link" href="Dashboard.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span class="label">Dashboard</span></a>
+    <div class="nav-group label">Catalog</div>
+    <a class="nav-link" href="Catalog.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/></svg><span class="label">Products &amp; Categories</span></a>
+    <a class="nav-link active" href="Inventory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="label">Inventory</span><span class="pill label">3</span></a>
+    <a class="nav-link" href="Suppliers.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3z"/><path d="M14 11h4l3 3v1h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg><span class="label">Suppliers &amp; POs</span></a>
+    <div class="nav-group label">Sales</div>
+    <a class="nav-link" href="POS.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22Z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg><span class="label">POS Terminal</span></a>
+    <a class="nav-link" href="SalesHistory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v3h8V3M8 10h8M8 14h8M8 18h5"/></svg><span class="label">Sales History</span></a>
+    <a class="nav-link" href="Customers.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg><span class="label">Customers</span></a>
+    <div class="nav-group label">Admin</div>
+    <a class="nav-link" href="Staff.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 21c0-3.5 2.6-6 6-6s6 2.5 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6"/><path d="M21 21c0-3-2-5-4.5-5.5"/></svg><span class="label">Staff</span></a>
+    <a class="nav-link" href="Settings.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.4 7.4 0 0 0 0-2l2-1.5-2-3.4-2.3.6a7.6 7.6 0 0 0-1.7-1l-.4-2.4h-4l-.4 2.4a7.6 7.6 0 0 0-1.7 1l-2.3-.6-2 3.4L6.6 11a7.4 7.4 0 0 0 0 2l-2 1.5 2 3.4 2.3-.6a7.6 7.6 0 0 0 1.7 1l.4 2.4h4l.4-2.4a7.6 7.6 0 0 0 1.7-1l2.3.6 2-3.4Z"/></svg><span class="label">Store Settings</span></a>
+    <a class="nav-link" href="Main.dc.html" style="margin-top:auto;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span class="label">Logout</span></a>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <div style="font-weight:700;font-size:15px;">Inventory Control</div>
+      <div class="who"><div class="avatar">AD</div><div><div style="font-weight:600;">Alex Dizon</div><div style="font-size:11.5px;color:#9CA3AF;">Administrator</div></div></div>
+    </div>
+    <div class="content">
+      <h1 class="page-title">Inventory</h1>
+      <p class="subtitle">Live stock levels and the complete, immutable movement ledger.</p>
+
+      <div class="tabs">
+        <div class="tab {{tabStockCls}}" onClick="{{showStock}}">Current Stock</div>
+        <div class="tab {{tabLedgerCls}}" onClick="{{showLedger}}">Movement Ledger</div>
+      </div>
+
+      <sc-if value="{{isStock}}" hint-placeholder-val="{{true}}">
+      <div>
+        <div class="toolbar">
+          <div class="filter-pill active">All Items (42)</div>
+          <div class="filter-pill">Low Stock Only (3)</div>
+          <div class="filter-pill">Out of Stock (0)</div>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Product Name</th><th>SKU</th><th>Category</th><th>Stock</th><th>Reorder</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>Signature Blend 250g</td><td class="stock-num">CC-RET-001</td><td>Retail Beans</td><td class="stock-num">3</td><td>10</td><td><span class="badge badge-warning">Low Stock</span></td><td>
+                <div class="kebab-wrap">
+                  <button class="kebab-btn" onClick="{{k1.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+                  <sc-if value="{{k1.open}}" hint-placeholder-val="{{false}}">
+                  <div class="kebab-menu">
+                    <div class="kebab-item" onClick="{{k1.edit}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit Stock</div>
+                    <div class="kebab-item" onClick="{{k1.close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v3h8V3M8 10h8M8 14h8"/></svg>View Movement History</div>
+                    <div class="kebab-item" onClick="{{k1.close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6V4h8v2"/></svg>Print Shelf Label</div>
+                  </div>
+                  </sc-if>
+                </div>
+              </td></tr>
+              <tr><td>Oat Milk Barista Edition 1L</td><td class="stock-num">CC-ING-014</td><td>Ingredients</td><td class="stock-num">48</td><td>20</td><td><span class="badge badge-success">In Stock</span></td><td>
+                <div class="kebab-wrap">
+                  <button class="kebab-btn" onClick="{{k2.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+                  <sc-if value="{{k2.open}}" hint-placeholder-val="{{false}}">
+                  <div class="kebab-menu">
+                    <div class="kebab-item" onClick="{{k2.edit}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit Stock</div>
+                    <div class="kebab-item" onClick="{{k2.close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v3h8V3M8 10h8M8 14h8"/></svg>View Movement History</div>
+                    <div class="kebab-item" onClick="{{k2.close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6V4h8v2"/></svg>Print Shelf Label</div>
+                  </div>
+                  </sc-if>
+                </div>
+              </td></tr>
+              <tr><td>Almond Croissant</td><td class="stock-num">CC-BAK-003</td><td>Bakery</td><td class="stock-num">8</td><td>12</td><td><span class="badge badge-warning">Low Stock</span></td><td>
+                <div class="kebab-wrap">
+                  <button class="kebab-btn" onClick="{{k3.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+                  <sc-if value="{{k3.open}}" hint-placeholder-val="{{false}}">
+                  <div class="kebab-menu">
+                    <div class="kebab-item" onClick="{{k3.edit}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit Stock</div>
+                    <div class="kebab-item" onClick="{{k3.close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v3h8V3M8 10h8M8 14h8"/></svg>View Movement History</div>
+                    <div class="kebab-item" onClick="{{k3.close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6V4h8v2"/></svg>Print Shelf Label</div>
+                  </div>
+                  </sc-if>
+                </div>
+              </td></tr>
+              <tr><td>Colombian Geisha 250g</td><td class="stock-num">CC-RET-004</td><td>Retail Beans</td><td class="stock-num">15</td><td>5</td><td><span class="badge badge-success">In Stock</span></td><td>
+                <div class="kebab-wrap">
+                  <button class="kebab-btn" onClick="{{k4.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+                  <sc-if value="{{k4.open}}" hint-placeholder-val="{{false}}">
+                  <div class="kebab-menu">
+                    <div class="kebab-item" onClick="{{k4.edit}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit Stock</div>
+                    <div class="kebab-item" onClick="{{k4.close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v3h8V3M8 10h8M8 14h8"/></svg>View Movement History</div>
+                    <div class="kebab-item" onClick="{{k4.close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6V4h8v2"/></svg>Print Shelf Label</div>
+                  </div>
+                  </sc-if>
+                </div>
+              </td></tr>
+              <tr><td>Sourdough Panini</td><td class="stock-num">CC-SND-007</td><td>Sandwiches</td><td class="stock-num">2</td><td>8</td><td><span class="badge badge-warning">Low Stock</span></td><td>
+                <div class="kebab-wrap">
+                  <button class="kebab-btn" onClick="{{k5.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+                  <sc-if value="{{k5.open}}" hint-placeholder-val="{{false}}">
+                  <div class="kebab-menu">
+                    <div class="kebab-item" onClick="{{k5.edit}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit Stock</div>
+                    <div class="kebab-item" onClick="{{k5.close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v3h8V3M8 10h8M8 14h8"/></svg>View Movement History</div>
+                    <div class="kebab-item" onClick="{{k5.close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6V4h8v2"/></svg>Print Shelf Label</div>
+                  </div>
+                  </sc-if>
+                </div>
+              </td></tr>
+              <tr><td>Vanilla Oat Flat White Syrup</td><td class="stock-num">CC-ING-021</td><td>Ingredients</td><td class="stock-num">0</td><td>5</td><td><span class="badge badge-danger">Out of Stock</span></td><td>
+                <div class="kebab-wrap">
+                  <button class="kebab-btn" onClick="{{k6.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+                  <sc-if value="{{k6.open}}" hint-placeholder-val="{{false}}">
+                  <div class="kebab-menu">
+                    <div class="kebab-item" onClick="{{k6.edit}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit Stock</div>
+                    <div class="kebab-item" onClick="{{k6.close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v3h8V3M8 10h8M8 14h8"/></svg>View Movement History</div>
+                    <div class="kebab-item" onClick="{{k6.close}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6V4h8v2"/></svg>Print Shelf Label</div>
+                  </div>
+                  </sc-if>
+                </div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{isLedger}}" hint-placeholder-val="{{false}}">
+      <div>
+        <div class="toolbar">
+          <select class="input"><option>All Products</option><option>Signature Blend 250g</option></select>
+          <select class="input"><option>All Movement Types</option><option>RESTOCK</option><option>SALE</option><option>DAMAGE</option><option>EXPIRED</option></select>
+          <input class="input" type="date">
+          <input class="input" type="date">
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Date &amp; Time</th><th>Product</th><th>Type</th><th>Change</th><th>Prev</th><th>New</th><th>Reason</th><th>Staff</th></tr></thead>
+            <tbody>
+              <tr><td>2026-11-06 07:12</td><td>Signature Blend 250g</td><td>RESTOCK</td><td class="plus">+25</td><td>3</td><td>28</td><td>PO-20261106-0004 received</td><td>Alex Dizon</td></tr>
+              <tr><td>2026-11-05 16:45</td><td>Vanilla Oat Flat White Syrup</td><td>SALE</td><td class="minus">-2</td><td>2</td><td>0</td><td>Order #ORD-20261105-0001</td><td>Jane Doe</td></tr>
+              <tr><td>2026-11-05 14:20</td><td>Almond Croissant</td><td>DAMAGE</td><td class="minus">-1</td><td>9</td><td>8</td><td>Dropped during transfer</td><td>Alex Dizon</td></tr>
+              <tr><td>2026-11-05 09:05</td><td>Sourdough Panini</td><td>EXPIRED</td><td class="minus">-3</td><td>5</td><td>2</td><td>Past sell-by date, discarded</td><td>Alex Dizon</td></tr>
+              <tr><td>2026-11-04 08:00</td><td>Colombian Geisha 250g</td><td>AUDIT_CORRECTION</td><td class="plus">+2</td><td>13</td><td>15</td><td>Physical count reconciliation</td><td>Alex Dizon</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+
+<sc-if value="{{showEditModal}}" hint-placeholder-val="{{false}}">
+<div class="drawer-overlay" onClick="{{closeModal}}"></div>
+<div class="drawer">
+  <div class="drawer-head"><h2>Edit Stock</h2><button class="icon-btn" onClick="{{closeModal}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="drawer-body">
+    <div class="curbal">Signature Blend 250g · Current balance: <b>3 units</b></div>
+    <div class="frow"><label>Movement Type<span class="req">*</span></label><select class="input"><option>RESTOCK — Supplier Restock / Receiving</option><option>DAMAGE — Damaged / Broken Goods</option><option>EXPIRED — Expired / Spoiled Goods</option><option>AUDIT_CORRECTION — Physical Inventory Count</option></select></div>
+    <div class="frow"><label>Quantity<span class="req">*</span></label><input class="input" value="25"></div>
+    <div class="frow"><label>Notes / Reason<span class="req">*</span></label><input class="input" placeholder="Required for deductions — min. 5 characters"></div>
+  </div>
+  <div class="drawer-actions">
+    <button class="btn btn-outline" onClick="{{closeModal}}">Cancel</button>
+    <button class="btn btn-primary" onClick="{{closeModal}}">Save Changes</button>
+  </div>
+</div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state;
+    const collapsed = !!st.navCollapsed;
+    const tab = st.tab || 'stock';
+    const openKebab = st.openKebab || null;
+    const kebab = (id) => ({
+      open: openKebab === id,
+      toggle: () => this.setState({ openKebab: openKebab === id ? null : id }),
+      close: () => this.setState({ openKebab: null }),
+      edit: () => this.setState({ openKebab: null, showEditModal: true }),
+    });
+    return {
+      sidebarCls: collapsed ? 'collapsed' : '',
+      navCollapsed: collapsed,
+      navNotCollapsed: !collapsed,
+      toggleNav: () => this.setState({ navCollapsed: !collapsed }),
+      isStock: tab === 'stock',
+      isLedger: tab === 'ledger',
+      tabStockCls: tab === 'stock' ? 'active' : '',
+      tabLedgerCls: tab === 'ledger' ? 'active' : '',
+      showStock: () => this.setState({ tab: 'stock' }),
+      showLedger: () => this.setState({ tab: 'ledger' }),
+      showEditModal: !!st.showEditModal,
+      openEdit: () => this.setState({ showEditModal: true }),
+      closeModal: () => this.setState({ showEditModal: false }),
+      stop: (e) => e.stopPropagation(),
+      k1: kebab('k1'), k2: kebab('k2'), k3: kebab('k3'), k4: kebab('k4'), k5: kebab('k5'), k6: kebab('k6'),
+    };
+  }
+}
+</script>
+</body>
+</html>

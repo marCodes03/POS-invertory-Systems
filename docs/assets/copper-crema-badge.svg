@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="100%" height="100%">
+  <defs>
+    <!-- Copper Crema Gradient -->
+    <linearGradient id="badgeCopper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
+
+    <!-- Teal Gradient -->
+    <linearGradient id="badgeTeal" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="60%" stop-color="#0D5C75"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+
+    <!-- Roasted Brown Coffee Bean Gradient -->
+    <linearGradient id="badgeBeanBrown" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5C3A21"/>
+      <stop offset="40%" stop-color="#4A2E18"/>
+      <stop offset="100%" stop-color="#2B180A"/>
+    </linearGradient>
+
+    <!-- Deep Matte Slate Background -->
+    <linearGradient id="badgeDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+
+    <!-- Text Paths for Circular Typography -->
+    <path id="topTextCurve" d="M 45 160 A 115 115 0 0 1 275 160" fill="none" />
+    <path id="bottomTextCurve" d="M 275 160 A 115 115 0 0 1 45 160" fill="none" />
+  </defs>
+
+  <!-- Outer Canvas Circle -->
+  <circle cx="160" cy="160" r="150" fill="url(#badgeDark)"/>
+
+  <!-- Outer Double Rings -->
+  <circle cx="160" cy="160" r="144" fill="none" stroke="url(#badgeCopper)" stroke-width="3"/>
+  <circle cx="160" cy="160" r="138" fill="none" stroke="url(#badgeTeal)" stroke-width="1.5" stroke-dasharray="6, 3"/>
+  <circle cx="160" cy="160" r="92" fill="none" stroke="url(#badgeTeal)" stroke-width="2"/>
+
+  <!-- Top Curving Text: COPPER CREMA COFFEE -->
+  <text font-family="'Segoe UI', Roboto, 'Inter', sans-serif" 
+        font-size="16" 
+        font-weight="800" 
+        letter-spacing="5" 
+        fill="url(#badgeCopper)">
+    <textPath href="#topTextCurve" startOffset="50%" text-anchor="middle">
+      COPPER CREMA COFFEE
+    </textPath>
+  </text>
+
+  <!-- Left & Right Star/Diamond Separators -->
+  <polygon points="38,160 42,156 46,160 42,164" fill="#14B8A6"/>
+  <polygon points="274,160 278,156 282,160 278,164" fill="#14B8A6"/>
+
+  <!-- Bottom Curving Text: ARTISAN ROASTERY -->
+  <text font-family="'Segoe UI', Roboto, 'Inter', sans-serif" 
+        font-size="13" 
+        font-weight="700" 
+        letter-spacing="4.5" 
+        fill="#FAFAF9">
+    <textPath href="#bottomTextCurve" startOffset="50%" text-anchor="middle">
+      * ARTISAN ROASTERY *
+    </textPath>
+  </text>
+
+  <!-- Center Espresso Cup and Roasted Coffee Bean -->
+  <g transform="translate(160, 160) scale(0.85) translate(-100, -100)">
+    <!-- Cup Base -->
+    <path d="M 54 94 C 54 136, 80 148, 100 148 C 120 148, 146 136, 146 94 Z" 
+          fill="none" stroke="url(#badgeCopper)" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 68 156 Q 100 162 132 156" fill="none" stroke="url(#badgeTeal)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M 144 100 C 160 100, 162 124, 142 128" fill="none" stroke="url(#badgeCopper)" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Crema Swirl -->
+    <path d="M 58 92 C 74 84, 88 100, 100 92 C 112 84, 126 100, 142 92" fill="none" stroke="url(#badgeCopper)" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Central Roasted Brown Coffee Bean -->
+    <path d="M 98 70 C 85 73, 76 86, 78 104 C 80 120, 92 128, 97 128 C 96 114, 93 100, 99 88 C 101 82, 100 76, 98 70 Z" 
+          fill="url(#badgeBeanBrown)" stroke="#2B180A" stroke-width="1"/>
+    <path d="M 102 70 C 115 73, 124 86, 122 104 C 120 120, 108 128, 103 128 C 104 114, 107 100, 101 88 C 99 82, 100 76, 102 70 Z" 
+          fill="url(#badgeBeanBrown)" stroke="#2B180A" stroke-width="1"/>
+    <path d="M 100 71 C 94 84, 107 98, 98 114 C 95 119, 99 125, 101 127" fill="none" stroke="url(#badgeCopper)" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Steam -->
+    <path d="M 88 56 Q 84 46 88 38" fill="none" stroke="url(#badgeTeal)" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 100 52 Q 104 42 100 34" fill="none" stroke="url(#badgeCopper)" stroke-width="2.5" stroke-linecap="round" opacity="0.95"/>
+    <path d="M 112 56 Q 116 46 112 38" fill="none" stroke="url(#badgeTeal)" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  </g>
+</svg>

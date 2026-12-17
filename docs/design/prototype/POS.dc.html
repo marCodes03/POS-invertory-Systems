@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>POS Checkout — Copper Crema</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+:root{--copper:#D97706;--copper-dark:#B45309;--copper-light:#FEF3C7;--teal:#0F766E;--teal-dark:#0D5C75;--teal-light:#F0FDFA;--bean:#4A2E18;--slate:#111827;--canvas:#FAF8F5;--border:#E7E5E4;--success-bg:#ECFDF5;--success-text:#047857;--warning-bg:#FFFBEB;--warning-text:#B45309;--danger-bg:#FEF2F2;--danger-text:#B91C1C;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--canvas);color:var(--slate);}
+a{text-decoration:none;color:inherit;}
+svg{flex-shrink:0;}
+.shell{display:flex;flex-direction:column;min-height:100vh;}
+.topbar{height:58px;background:var(--slate);color:#fff;display:flex;align-items:center;gap:18px;padding:0 20px;flex-shrink:0;}
+.tb-logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;}
+.tb-logo img{width:26px;height:26px;border-radius:50%;background:#fff;}
+.tb-search{flex:1;max-width:460px;position:relative;display:flex;align-items:center;}
+.tb-search svg{position:absolute;left:11px;color:#6B7280;}
+.tb-search input{width:100%;padding:9px 12px 9px 34px;border-radius:8px;border:none;background:#1F2937;color:#fff;font-size:13.5px;}
+.tb-search input::placeholder{color:#6B7280;}
+.tb-right{display:flex;align-items:center;gap:16px;font-size:13px;color:#9CA3AF;margin-left:auto;}
+.tb-exit{color:#9CA3AF;display:flex;align-items:center;gap:6px;}
+.cats{display:flex;gap:8px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.cat-pill{padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--border);background:#fff;color:#57534E;cursor:pointer;}
+.cat-pill.active{background:var(--teal);color:#fff;border-color:var(--teal);}
+.snapshot{display:flex;gap:18px;padding:8px 20px;background:#FAFAF9;border-bottom:1px solid var(--border);font-size:12.5px;color:#57534E;font-weight:600;flex-wrap:wrap;}
+.snapshot .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:6px;}
+.body{display:flex;flex:1;min-height:0;}
+.grid-wrap{flex:1;padding:20px;overflow:auto;}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+.pcard{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 1px 3px rgba(74,46,24,.05);padding:0;cursor:pointer;overflow:hidden;text-align:left;border-width:1px;}
+.pcard:active{transform:scale(.98);}
+.pcard .thumb{height:84px;background:#F5F0E8;display:flex;align-items:center;justify-content:center;position:relative;color:#92400E;}
+.pcard .cat-tag{position:absolute;top:8px;right:8px;background:#fff;font-size:10.5px;padding:2px 8px;border-radius:999px;color:#78716C;font-weight:600;}
+.pcard .info{padding:12px 14px;}
+.pcard .name{font-weight:600;font-size:13.5px;margin-bottom:6px;line-height:1.3;height:34px;overflow:hidden;}
+.pcard .stockline{font-size:11px;color:#A8A29E;margin-bottom:8px;font-family:'Roboto Mono',monospace;}
+.pcard .bottom{display:flex;align-items:center;justify-content:space-between;}
+.pcard .price{font-family:'Roboto Mono',monospace;font-weight:700;color:var(--teal-dark);font-size:14px;}
+.badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:999px;}
+.badge-success{background:var(--success-bg);color:var(--success-text);}
+.badge-warning{background:var(--warning-bg);color:var(--warning-text);}
+.badge-danger{background:var(--danger-bg);color:var(--danger-text);}
+.cart{width:400px;flex-shrink:0;background:#fff;border-left:1px solid var(--border);display:flex;flex-direction:column;}
+.cart-head{padding:16px 18px;border-bottom:1px solid var(--border);}
+.cust-row{display:flex;align-items:center;gap:8px;}
+.cust-input{flex:1;padding:9px 10px;border:1px solid #D6D3D1;border-radius:8px;font-size:13px;background:#FAFAF9;cursor:pointer;color:#57534E;display:flex;align-items:center;gap:8px;}
+.cust-badge{display:flex;align-items:center;justify-content:space-between;background:var(--teal-light);color:var(--teal-dark);padding:9px 12px;border-radius:8px;font-size:13px;font-weight:600;}
+.cust-badge .l{display:flex;align-items:center;gap:8px;}
+.cust-badge button{background:none;border:none;color:var(--teal-dark);cursor:pointer;}
+.addcust{background:var(--copper);color:#fff;border:none;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;display:flex;align-items:center;gap:6px;}
+.cust-dropdown{position:relative;}
+.dropdown-list{position:absolute;top:44px;left:0;right:0;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:0 10px 20px rgba(0,0,0,.1);z-index:10;overflow:hidden;}
+.dropdown-item{padding:10px 12px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;border-bottom:1px solid #F1F0EF;}
+.dropdown-item:hover{background:#FAFAF9;}
+.cart-items{flex:1;overflow:auto;padding:8px 18px;}
+.line{display:flex;align-items:flex-start;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F1F0EF;gap:8px;}
+.line-name{font-size:13.5px;font-weight:600;margin-bottom:6px;}
+.stepper{display:flex;align-items:center;gap:8px;}
+.stepper button{width:24px;height:24px;border-radius:6px;border:1px solid #D6D3D1;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#374151;}
+.stepper .qty{font-family:'Roboto Mono',monospace;font-weight:700;min-width:16px;text-align:center;}
+.line-right{text-align:right;}
+.line-total{font-family:'Roboto Mono',monospace;font-weight:700;font-size:13.5px;}
+.trash{background:none;border:none;color:#D6D3D1;cursor:pointer;margin-top:4px;display:flex;}
+.trash:hover{color:#DC2626;}
+.empty-cart{text-align:center;color:#A8A29E;font-size:13.5px;padding:60px 20px;}
+.cart-foot{border-top:1px solid var(--border);padding:16px 18px;}
+.summary-row{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:8px;color:#57534E;}
+.summary-total{display:flex;justify-content:space-between;font-size:22px;font-weight:800;font-family:'Roboto Mono',monospace;margin:10px 0 14px;border-top:1px solid var(--border);padding-top:12px;}
+.btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;padding:13px 16px;border-radius:8px;border:none;cursor:pointer;min-height:46px;}
+.btn-primary{background:linear-gradient(180deg,#F59E0B 0%,#D97706 60%,#B45309 100%);color:#fff;box-shadow:0 2px 0 #9A3412;text-transform:uppercase;letter-spacing:.02em;}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;}
+.btn-outline{background:#fff;border:1px solid #D6D3D1;color:#57534E;margin-top:8px;}
+.req{color:#DC2626;margin-left:2px;}
+.modal-overlay{position:fixed;inset:0;background:rgba(17,24,39,.55);display:flex;align-items:center;justify-content:center;z-index:50;}
+.modal{background:#fff;border-radius:14px;width:460px;max-width:92vw;max-height:90vh;overflow:auto;}
+.drawer-overlay{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:50;}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:92vw;background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.12);z-index:51;overflow:auto;display:flex;flex-direction:column;}
+.drawer-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.drawer-head h2{font-size:17px;margin:0;}
+.drawer-body{padding:20px 24px;flex:1;overflow:auto;}
+.drawer-actions{display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid var(--border);flex-shrink:0;}
+.icon-btn{background:none;border:none;cursor:pointer;color:#9CA3AF;display:flex;}
+.pay-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border);}
+.pay-body{padding:22px 24px;}
+.payable{font-size:13px;color:#78716C;margin-bottom:2px;}
+.payable-amt{font-size:26px;font-weight:800;font-family:'Roboto Mono',monospace;margin-bottom:18px;}
+.tender-row{display:flex;gap:8px;margin-bottom:18px;}
+.tender-opt{flex:1;border:1px solid var(--border);border-radius:8px;padding:12px 8px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;color:#57534E;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.tender-opt.active{border-color:var(--teal);background:var(--teal-light);color:var(--teal-dark);}
+.denom-label{font-size:12px;color:#78716C;margin-bottom:8px;font-weight:600;}
+.denom-row{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.denom-btn{flex:1;min-width:90px;padding:10px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:13px;font-weight:600;cursor:pointer;}
+.denom-btn:hover{border-color:var(--copper);}
+.tendered-input{width:100%;padding:11px 12px;border:1px solid #D6D3D1;border-radius:8px;font-size:18px;font-family:'Roboto Mono',monospace;font-weight:700;margin-bottom:18px;}
+.frow label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;color:#374151;}
+.frow .nice-input{width:100%;padding:10px 12px;border:1px solid #D6D3D1;border-radius:8px;font-size:13.5px;}
+.change-row{display:flex;justify-content:space-between;align-items:center;background:#FAFAF9;border-radius:8px;padding:14px 16px;margin-bottom:18px;}
+.change-row .lbl{font-size:13px;font-weight:600;color:#57534E;}
+.change-row .val{font-size:24px;font-weight:800;font-family:'Roboto Mono',monospace;color:var(--success-text);}
+.change-row .val.neg{color:var(--danger-text);}
+.pay-actions{display:flex;gap:10px;}
+.pay-actions .btn-outline{margin-top:0;flex:1;}
+.pay-actions .btn-primary{flex:2;}
+.receipt-card{width:380px;background:#fff;border-radius:14px;overflow:hidden;}
+.receipt-success{background:var(--success-bg);color:var(--success-text);text-align:center;padding:20px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.receipt-body{padding:20px 22px;font-family:'Courier New',monospace;font-size:12.5px;color:#111;}
+.rc-center{text-align:center;}
+.rc-divider{border-top:1px dashed #999;margin:8px 0;}
+.rc-item{display:flex;justify-content:space-between;margin-bottom:2px;}
+.receipt-foot{padding:16px 22px 22px;display:flex;gap:10px;}
+.receipt-foot .btn-outline{margin-top:0;flex:1;}
+.receipt-foot .btn-primary{flex:1;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+</style>
+</helmet>
+
+<div class="shell">
+  <div class="topbar">
+    <div class="tb-logo"><img src="/_blob/09c41b5918f75b9b461f3017ab4db0fa"> Copper Crema POS</div>
+    <div class="tb-search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input placeholder="Search menu or scan barcode...">
+    </div>
+    <div class="tb-right">
+      <span>Terminal: Register 1</span>
+      <span>Jane Doe (Cashier)</span>
+      <a class="tb-exit" href="Main.dc.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Logout</a>
+    </div>
+  </div>
+
+  <div class="cats">
+    <div class="cat-pill {{catAllCls}}" onClick="{{setCatAll}}">All</div>
+    <div class="cat-pill {{catHotCls}}" onClick="{{setCatHot}}">Hot Brews</div>
+    <div class="cat-pill {{catIcedCls}}" onClick="{{setCatIced}}">Iced Drinks</div>
+    <div class="cat-pill {{catPastriesCls}}" onClick="{{setCatPastries}}">Pastries</div>
+    <div class="cat-pill {{catSandwichesCls}}" onClick="{{setCatSandwiches}}">Sandwiches</div>
+    <div class="cat-pill {{catBeansCls}}" onClick="{{setCatBeans}}">Whole Beans</div>
+  </div>
+
+  <div class="snapshot">
+    <span><span class="dot" style="background:#059669;"></span>{{inStockCount}} In Stock</span>
+    <span><span class="dot" style="background:#D97706;"></span>{{lowStockCount}} Low Stock</span>
+    <span><span class="dot" style="background:#DC2626;"></span>{{outStockCount}} Out of Stock</span>
+  </div>
+
+  <div class="body">
+    <div class="grid-wrap">
+      <div class="grid">
+        <sc-for list="{{productItems}}" as="item" hint-placeholder-count="8">
+        <button class="pcard" onClick="{{item.onPick}}">
+          <div class="thumb">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.8 2 12s4.5 10 10 10 10-4.8 10-10S17.5 2 12 2Zm3.3 15c-.5-.7-.8-1.6-.8-2.5 0-1.3.5-2.5 1.3-3.4.9-1 2.1-1.6 3.4-1.8.4 1 .6 2.1.6 3.3 0 2.2-1 4.1-2.5 5.4-.7-.2-1.4-.5-2-1Z"/></svg>
+            <span class="cat-tag">{{item.catLabel}}</span>
+          </div>
+          <div class="info">
+            <div class="name">{{item.name}}</div>
+            <div class="stockline">Stock: {{item.stockQty}}</div>
+            <div class="bottom">
+              <div class="price">{{item.priceLabel}}</div>
+              <span class="badge {{item.stockCls}}">{{item.stockLabel}}</span>
+            </div>
+          </div>
+        </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div class="cart">
+      <div class="cart-head">
+        <sc-if value="{{hasCustomer}}" hint-placeholder-val="{{false}}">
+        <div class="cust-badge"><span class="l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg>Member: {{customerLabel}}</span><button onClick="{{removeCustomer}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+        </sc-if>
+        <sc-if value="{{hasCustomerNot}}" hint-placeholder-val="{{true}}">
+        <div class="cust-dropdown">
+          <div class="cust-row">
+            <div class="cust-input" onClick="{{openCustomerSearch}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg>Walk-In Customer (Guest)</div>
+            <button class="addcust" onClick="{{openQuickAdd}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New</button>
+          </div>
+          <sc-if value="{{showCustomerSearch}}" hint-placeholder-val="{{false}}">
+          <div class="dropdown-list">
+            <div class="dropdown-item" onClick="{{pickJane}}"><span>Jane Doe · 0917 555 2231</span><span>142 pts</span></div>
+            <div class="dropdown-item" onClick="{{pickMarcus}}"><span>Marcus Vance · 0918 221 0094</span><span>58 pts</span></div>
+            <div class="dropdown-item" onClick="{{pickPriya}}"><span>Priya K. · 0922 884 1120</span><span>12 pts</span></div>
+          </div>
+          </sc-if>
+        </div>
+        </sc-if>
+      </div>
+
+      <div class="cart-items">
+        <sc-if value="{{cartEmpty}}" hint-placeholder-val="{{true}}">
+        <div class="empty-cart">Cart is empty.<br>Tap a product to add it to the sale.</div>
+        </sc-if>
+        <sc-for list="{{cartItems}}" as="item" hint-placeholder-count="0">
+        <div class="line">
+          <div style="flex:1;">
+            <div class="line-name">{{item.qty}}x {{item.name}}</div>
+            <div class="stepper">
+              <button onClick="{{item.onDec}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+              <div class="qty">{{item.qty}}</div>
+              <button onClick="{{item.onInc}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
+          </div>
+          <div class="line-right">
+            <div class="line-total">{{item.lineTotal}}</div>
+            <button class="trash" onClick="{{item.onRemove}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/></svg></button>
+          </div>
+        </div>
+        </sc-for>
+      </div>
+
+      <div class="cart-foot">
+        <div class="summary-row"><span>Subtotal</span><span>{{subtotalLabel}}</span></div>
+        <div class="summary-row"><span>Tax (10%)</span><span>{{taxLabel}}</span></div>
+        <div class="summary-total"><span>TOTAL</span><span>{{totalLabel}}</span></div>
+        <button class="btn btn-primary" onClick="{{goPayment}}" disabled="{{cartEmpty}}">Proceed to Payment</button>
+        <button class="btn btn-outline" onClick="{{clearCart}}">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<sc-if value="{{showQuickAdd}}" hint-placeholder-val="{{false}}">
+<div class="drawer-overlay" onClick="{{closeQuickAdd}}"></div>
+<div class="drawer">
+  <div class="drawer-head"><h2>New Customer</h2><button class="icon-btn" onClick="{{closeQuickAdd}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="drawer-body">
+    <div class="two-col" style="margin-bottom:14px;">
+      <div class="frow"><label>First Name<span class="req">*</span></label><input class="nice-input" placeholder="First name"></div>
+      <div class="frow"><label>Last Name<span class="req">*</span></label><input class="nice-input" placeholder="Last name"></div>
+    </div>
+    <div class="frow" style="margin-bottom:14px;"><label>Phone Number<span class="req">*</span></label><input class="nice-input" placeholder="09XX XXX XXXX"></div>
+    <div class="frow"><label>Gender<span class="req">*</span></label><select class="nice-input"><option>Female</option><option>Male</option></select></div>
+  </div>
+  <div class="drawer-actions">
+    <button class="btn btn-outline" onClick="{{closeQuickAdd}}" style="margin-top:0;">Cancel</button>
+    <button class="btn btn-primary" onClick="{{saveQuickAdd}}">Save &amp; Select</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{screenIsPayment}}" hint-placeholder-val="{{false}}">
+<div class="modal-overlay">
+  <div class="modal">
+    <div class="pay-head"><b>Payment</b><button class="icon-btn" onClick="{{backToPos}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="pay-body">
+      <div class="payable">Payable Balance</div>
+      <div class="payable-amt">{{totalLabel}}</div>
+      <div class="tender-row">
+        <div class="tender-opt {{tenderCashCls}}" onClick="{{setTenderCash}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>Cash</div>
+        <div class="tender-opt {{tenderCardCls}}" onClick="{{setTenderCard}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 9h20M6 15h4"/></svg>Card</div>
+        <div class="tender-opt {{tenderQRCls}}" onClick="{{setTenderQR}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>QR</div>
+      </div>
+      <div class="denom-label">Quick Denomination Bills</div>
+      <div class="denom-row">
+        <button class="denom-btn" onClick="{{setExact}}">Exact</button>
+        <button class="denom-btn" onClick="{{setBill100}}">₱100.00</button>
+        <button class="denom-btn" onClick="{{setBill200}}">₱200.00</button>
+        <button class="denom-btn" onClick="{{setBill500}}">₱500.00</button>
+        <button class="denom-btn" onClick="{{setBill1000}}">₱1,000.00</button>
+      </div>
+      <label style="font-size:12px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Amount Tendered</label>
+      <input class="tendered-input" value="{{tenderedLabel}}">
+      <div class="change-row">
+        <span class="lbl">{{changeWord}}</span>
+        <span class="val {{changeCls}}">{{changeLabel}}</span>
+      </div>
+      <div class="pay-actions">
+        <button class="btn btn-outline" onClick="{{backToPos}}">Cancel</button>
+        <button class="btn btn-primary" onClick="{{completeSale}}" disabled="{{cannotComplete}}">Complete Sale &amp; Print</button>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{screenIsReceipt}}" hint-placeholder-val="{{false}}">
+<div class="modal-overlay">
+  <div class="receipt-card">
+    <div class="receipt-success"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Order #{{orderNumber}} completed! Change due: {{changeLabel}}</div>
+    <div class="receipt-body">
+      <div class="rc-center"><b>COPPER CREMA COFFEE</b><br>108 Roastworks Blvd, Artisan Quarter<br>Tel: (555) 234-BREW</div>
+      <div class="rc-divider"></div>
+      <div>Receipt #: {{orderNumber}}</div>
+      <div>Barista : {{cashierName}}</div>
+      <div>Customer: {{customerLabel}}</div>
+      <div class="rc-divider"></div>
+      <sc-for list="{{cartItems}}" as="item" hint-placeholder-count="0">
+      <div class="rc-item"><span>{{item.qty}}x {{item.name}}</span><span>{{item.lineTotal}}</span></div>
+      </sc-for>
+      <div class="rc-divider"></div>
+      <div class="rc-item"><span>Subtotal</span><span>{{subtotalLabel}}</span></div>
+      <div class="rc-item"><span>Tax (10%)</span><span>{{taxLabel}}</span></div>
+      <div class="rc-item" style="font-weight:700;"><span>TOTAL</span><span>{{totalLabel}}</span></div>
+      <div class="rc-divider"></div>
+      <div class="rc-item"><span>Payment Method</span><span>{{tenderWord}}</span></div>
+      <div class="rc-item"><span>Tendered</span><span>₱{{tenderedLabel}}</span></div>
+      <div class="rc-item"><span>Change</span><span>{{changeLabel}}</span></div>
+      <sc-if value="{{hasCustomer}}" hint-placeholder-val="{{false}}">
+      <div class="rc-divider"></div>
+      <div class="rc-item"><span>Loyalty Pts Earned</span><span>+{{earnedPoints}}</span></div>
+      </sc-if>
+      <div class="rc-divider"></div>
+      <div class="rc-center">Crafted with passion.<br>Please visit us again!</div>
+    </div>
+    <div class="receipt-foot">
+      <button class="btn btn-outline" onClick="{{backToPos}}">Close</button>
+      <button class="btn btn-primary" onClick="{{newOrder}}">New Order</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const PRODUCTS = [
+  { id:'p1', name:'Almond Croissant', cat:'pastries', catLabel:'Bakery', price:4.25, stockQty:8, reorder:12 },
+  { id:'p2', name:'Oat Flat White', cat:'hot', catLabel:'Hot Espresso', price:5.50, stockQty:48, reorder:20 },
+  { id:'p3', name:'Nitro Cold Brew', cat:'iced', catLabel:'Cold Drinks', price:4.75, stockQty:34, reorder:15 },
+  { id:'p4', name:'Signature Blend 250g', cat:'beans', catLabel:'Retail Beans', price:18.00, stockQty:3, reorder:10 },
+  { id:'p5', name:'Sourdough Panini', cat:'sandwiches', catLabel:'Sandwiches', price:8.50, stockQty:2, reorder:8 },
+  { id:'p6', name:'Iced Matcha Latte', cat:'iced', catLabel:'Cold Drinks', price:5.25, stockQty:21, reorder:10 },
+  { id:'p7', name:'Vanilla Latte', cat:'hot', catLabel:'Hot Espresso', price:5.75, stockQty:40, reorder:15 },
+  { id:'p8', name:'Blueberry Muffin', cat:'pastries', catLabel:'Bakery', price:3.75, stockQty:15, reorder:10 },
+];
+
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state;
+    const cart = st.cart || [];
+    const category = st.category || 'all';
+    const screen = st.screen || 'pos';
+    const tender = st.tender || 'CASH';
+    const tendered = st.tendered != null ? st.tendered : 0;
+    const customer = st.customer || null;
+
+    const statusOf = (p) => p.stockQty <= 0 ? 'out' : (p.stockQty <= p.reorder ? 'low' : 'in');
+    const inStockCount = PRODUCTS.filter(p => statusOf(p) === 'in').length;
+    const lowStockCount = PRODUCTS.filter(p => statusOf(p) === 'low').length;
+    const outStockCount = PRODUCTS.filter(p => statusOf(p) === 'out').length;
+
+    const filtered = category === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === category);
+
+    const addToCart = (p) => {
+      const existing = cart.find(c => c.id === p.id);
+      const newCart = existing ? cart.map(c => c.id === p.id ? { ...c, qty: c.qty + 1 } : c) : [...cart, { ...p, qty: 1 }];
+      this.setState({ cart: newCart });
+    };
+    const incQty = (id) => this.setState({ cart: cart.map(c => c.id === id ? { ...c, qty: c.qty + 1 } : c) });
+    const decQty = (id) => this.setState({ cart: cart.map(c => c.id === id ? { ...c, qty: Math.max(1, c.qty - 1) } : c) });
+    const removeItem = (id) => this.setState({ cart: cart.filter(c => c.id !== id) });
+
+    const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    const tax = subtotal * 0.10;
+    const total = subtotal + tax;
+    const change = tendered - total;
+
+    const productItems = filtered.map(p => {
+      const status = statusOf(p);
+      return {
+        ...p,
+        priceLabel: '₱' + p.price.toFixed(2),
+        stockLabel: status === 'out' ? 'Out of Stock' : (status === 'low' ? 'Low Stock (' + p.stockQty + ')' : 'In Stock'),
+        stockCls: status === 'out' ? 'badge-danger' : (status === 'low' ? 'badge-warning' : 'badge-success'),
+        onPick: () => addToCart(p),
+      };
+    });
+
+    const cartItems = cart.map(c => ({
+      ...c,
+      lineTotal: '₱' + (c.price * c.qty).toFixed(2),
+      onInc: () => incQty(c.id),
+      onDec: () => decQty(c.id),
+      onRemove: () => removeItem(c.id),
+    }));
+
+    return {
+      productItems, cartItems,
+      inStockCount, lowStockCount, outStockCount,
+      cartEmpty: cart.length === 0,
+      subtotalLabel: '₱' + subtotal.toFixed(2),
+      taxLabel: '₱' + tax.toFixed(2),
+      totalLabel: '₱' + total.toFixed(2),
+      hasCustomer: !!customer,
+      hasCustomerNot: !customer,
+      customerLabel: customer ? (customer.name + ' (' + customer.points + ' pts)') : 'Walk-In Customer (Guest)',
+      catAllCls: category === 'all' ? 'active' : '',
+      catHotCls: category === 'hot' ? 'active' : '',
+      catIcedCls: category === 'iced' ? 'active' : '',
+      catPastriesCls: category === 'pastries' ? 'active' : '',
+      catSandwichesCls: category === 'sandwiches' ? 'active' : '',
+      catBeansCls: category === 'beans' ? 'active' : '',
+      setCatAll: () => this.setState({ category: 'all' }),
+      setCatHot: () => this.setState({ category: 'hot' }),
+      setCatIced: () => this.setState({ category: 'iced' }),
+      setCatPastries: () => this.setState({ category: 'pastries' }),
+      setCatSandwiches: () => this.setState({ category: 'sandwiches' }),
+      setCatBeans: () => this.setState({ category: 'beans' }),
+      clearCart: () => this.setState({ cart: [] }),
+      goPayment: () => { if (cart.length > 0) this.setState({ screen: 'payment', tender: 'CASH', tendered: 0 }); },
+      backToPos: () => this.setState({ screen: 'pos' }),
+      screenIsPayment: screen === 'payment',
+      screenIsReceipt: screen === 'receipt',
+      setTenderCash: () => this.setState({ tender: 'CASH' }),
+      setTenderCard: () => this.setState({ tender: 'CARD' }),
+      setTenderQR: () => this.setState({ tender: 'QR' }),
+      tenderCashCls: tender === 'CASH' ? 'active' : '',
+      tenderCardCls: tender === 'CARD' ? 'active' : '',
+      tenderQRCls: tender === 'QR' ? 'active' : '',
+      tenderWord: tender === 'CASH' ? 'CASH' : (tender === 'CARD' ? 'CREDIT / DEBIT' : 'DIGITAL QR'),
+      setExact: () => this.setState({ tendered: Math.round(total * 100) / 100 }),
+      setBill100: () => this.setState({ tendered: 100 }),
+      setBill200: () => this.setState({ tendered: 200 }),
+      setBill500: () => this.setState({ tendered: 500 }),
+      setBill1000: () => this.setState({ tendered: 1000 }),
+      tenderedLabel: tendered.toFixed(2),
+      changeWord: change < 0 ? 'STILL DUE' : 'CHANGE DUE',
+      changeLabel: '₱' + Math.abs(change).toFixed(2),
+      changeCls: change < 0 ? 'neg' : '',
+      cannotComplete: tendered < total,
+      completeSale: () => { if (tendered >= total) this.setState({ screen: 'receipt' }); },
+      newOrder: () => this.setState({ screen: 'pos', cart: [], customer: null, tendered: 0 }),
+      orderNumber: 'ORD-20261106-0007',
+      cashierName: 'Jane Doe',
+      earnedPoints: Math.floor(total),
+      showCustomerSearch: !!st.showCustomerSearch,
+      openCustomerSearch: () => this.setState({ showCustomerSearch: true }),
+      pickJane: () => this.setState({ customer: { name: 'Jane Doe', points: 142 }, showCustomerSearch: false }),
+      pickMarcus: () => this.setState({ customer: { name: 'Marcus Vance', points: 58 }, showCustomerSearch: false }),
+      pickPriya: () => this.setState({ customer: { name: 'Priya K.', points: 12 }, showCustomerSearch: false }),
+      removeCustomer: () => this.setState({ customer: null }),
+      showQuickAdd: !!st.showQuickAdd,
+      openQuickAdd: () => this.setState({ showQuickAdd: true, showCustomerSearch: false }),
+      closeQuickAdd: () => this.setState({ showQuickAdd: false }),
+      saveQuickAdd: () => this.setState({ customer: { name: 'New Customer', points: 0 }, showQuickAdd: false }),
+      stop: (e) => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>

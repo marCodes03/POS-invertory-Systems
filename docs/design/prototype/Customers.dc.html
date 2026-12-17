@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customers — Copper Crema POS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+:root{--copper:#D97706;--teal:#0F766E;--teal-dark:#0D5C75;--teal-light:#F0FDFA;--slate:#111827;--canvas:#FAF8F5;--border:#E7E5E4;--success-bg:#ECFDF5;--success-text:#047857;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--canvas);color:var(--slate);}
+a{text-decoration:none;color:inherit;}
+svg{flex-shrink:0;}
+.app{display:flex;min-height:100vh;}
+.sidebar{width:230px;flex-shrink:0;background:var(--slate);color:#fff;display:flex;flex-direction:column;padding:18px 0;transition:width .15s ease;position:relative;}
+.sidebar.collapsed{width:64px;}
+.brand{display:flex;align-items:center;gap:10px;padding:0 20px 18px;border-bottom:1px solid #1F2937;margin-bottom:8px;}
+.sidebar.collapsed .brand{padding:0 0 18px;justify-content:center;}
+.brand-logo{width:28px;height:28px;border-radius:50%;object-fit:contain;background:#fff;flex-shrink:0;}
+.label{white-space:nowrap;overflow:hidden;}
+.sidebar.collapsed .label{display:none;}
+.t1{font-weight:800;font-size:14px;}
+.t2{font-size:10px;color:#9CA3AF;text-transform:uppercase;letter-spacing:.07em;}
+.nav-link{display:flex;align-items:center;gap:12px;padding:10px 20px;color:#9CA3AF;font-size:13.5px;font-weight:500;border-left:3px solid transparent;}
+.sidebar.collapsed .nav-link{justify-content:center;padding:12px 0;}
+.nav-link:hover{background:#1F2937;color:#fff;}
+.nav-link.active{background:#1F2937;color:#fff;border-left-color:var(--copper);}
+.nav-group{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#6B7280;padding:16px 20px 6px;}
+.pill{background:#B45309;color:#fff;font-size:11px;padding:1px 7px;border-radius:999px;font-weight:700;margin-left:auto;}
+.hamburger-btn{margin-left:auto;background:none;border:none;color:#9CA3AF;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:5px;border-radius:6px;flex-shrink:0;}
+.hamburger-btn:hover{color:#fff;background:#1F2937;}
+.sidebar.collapsed .hamburger-btn{margin-left:0;margin-top:8px;}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;}
+.topbar{height:60px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;flex-shrink:0;}
+.who{display:flex;align-items:center;gap:10px;font-size:13.5px;}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;}
+.content{padding:28px;flex:1;overflow:auto;}
+h1.page-title{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;}
+.subtitle{color:#6B7280;font-size:13.5px;margin:0 0 20px;}
+.toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;justify-content:space-between;}
+.input{padding:10px 12px;border:1px solid #D6D3D1;border-radius:8px;font-size:13.5px;background:#fff;}
+.btn{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px;padding:10px 16px;border-radius:8px;border:none;cursor:pointer;}
+.btn-primary{background:linear-gradient(180deg,#F59E0B 0%,#D97706 60%,#B45309 100%);color:#fff;}
+.btn-outline{background:#fff;border:1px solid #D6D3D1;color:#374151;}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 1px 3px rgba(74,46,24,.05);overflow:hidden;}
+table{width:100%;border-collapse:collapse;}
+th{text-align:left;font-size:11.5px;color:#78716C;text-transform:uppercase;letter-spacing:.03em;padding:12px 16px;border-bottom:1px solid var(--border);background:#FAFAF9;}
+td{padding:12px 16px;font-size:13.5px;border-bottom:1px solid #F1F0EF;cursor:pointer;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#FDFCFB;}
+.pts{font-family:'Roboto Mono',monospace;font-weight:700;color:var(--teal-dark);}
+.badge-success{background:var(--success-bg);color:var(--success-text);font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;}
+.drawer-overlay{position:fixed;inset:0;background:rgba(17,24,39,.4);z-index:50;}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:420px;background:#fff;box-shadow:-10px 0 30px rgba(0,0,0,.1);z-index:51;overflow:auto;display:flex;flex-direction:column;}
+.drawer-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.drawer-head h2{font-size:17px;margin:0;}
+.drawer-body{padding:20px 24px;font-size:13.5px;flex:1;overflow:auto;}
+.drawer-actions{display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid var(--border);flex-shrink:0;}
+.icon-btn{background:none;border:none;cursor:pointer;color:#9CA3AF;display:flex;}
+.stat3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px;}
+.stat3 .box{background:#FAFAF9;border-radius:8px;padding:12px;text-align:center;}
+.stat3 .num{font-family:'Roboto Mono',monospace;font-weight:800;font-size:17px;}
+.stat3 .lbl{font-size:11px;color:#78716C;margin-top:2px;}
+.hist-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F1F0EF;font-size:13px;}
+.frow{margin-bottom:14px;}
+.frow label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;}
+.frow .input{width:100%;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.req{color:#DC2626;margin-left:2px;}
+</style>
+</helmet>
+
+<div class="app">
+  <div class="sidebar {{sidebarCls}}">
+    <div class="brand"><img class="brand-logo" src="/_blob/09c41b5918f75b9b461f3017ab4db0fa"><div class="label"><div class="t1">COPPER CREMA</div><div class="t2">Coffee &amp; Roastery</div></div><button class="hamburger-btn" onClick="{{toggleNav}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+    <a class="nav-link" href="Dashboard.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span class="label">Dashboard</span></a>
+    <div class="nav-group label">Catalog</div>
+    <a class="nav-link" href="Catalog.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/></svg><span class="label">Products &amp; Categories</span></a>
+    <a class="nav-link" href="Inventory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span class="label">Inventory</span><span class="pill label">3</span></a>
+    <a class="nav-link" href="Suppliers.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v8H3z"/><path d="M14 11h4l3 3v1h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg><span class="label">Suppliers &amp; POs</span></a>
+    <div class="nav-group label">Sales</div>
+    <a class="nav-link" href="POS.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22Z"/><path d="M9 7h6M9 11h6M9 15h3"/></svg><span class="label">POS Terminal</span></a>
+    <a class="nav-link" href="SalesHistory.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v3h8V3M8 10h8M8 14h8M8 18h5"/></svg><span class="label">Sales History</span></a>
+    <a class="nav-link active" href="Customers.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg><span class="label">Customers</span></a>
+    <div class="nav-group label">Admin</div>
+    <a class="nav-link" href="Staff.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 21c0-3.5 2.6-6 6-6s6 2.5 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6"/><path d="M21 21c0-3-2-5-4.5-5.5"/></svg><span class="label">Staff</span></a>
+    <a class="nav-link" href="Settings.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.4 7.4 0 0 0 0-2l2-1.5-2-3.4-2.3.6a7.6 7.6 0 0 0-1.7-1l-.4-2.4h-4l-.4 2.4a7.6 7.6 0 0 0-1.7 1l-2.3-.6-2 3.4L6.6 11a7.4 7.4 0 0 0 0 2l-2 1.5 2 3.4 2.3-.6a7.6 7.6 0 0 0 1.7 1l.4 2.4h4l.4-2.4a7.6 7.6 0 0 0 1.7-1l2.3.6 2-3.4Z"/></svg><span class="label">Store Settings</span></a>
+    <a class="nav-link" href="Main.dc.html" style="margin-top:auto;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span class="label">Logout</span></a>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <div style="font-weight:700;font-size:15px;">Customer Management</div>
+      <div class="who"><div class="avatar">AD</div><div><div style="font-weight:600;">Alex Dizon</div><div style="font-size:11.5px;color:#9CA3AF;">Administrator</div></div></div>
+    </div>
+    <div class="content">
+      <h1 class="page-title">Customers</h1>
+      <p class="subtitle">Lite CRM — profiles, purchase history, and loyalty points (1 pt per $1 spent).</p>
+      <div class="toolbar">
+        <input class="input" style="flex:1;min-width:220px;" placeholder="Search by name, phone, or email...">
+        <button class="btn btn-primary" onClick="{{openAdd}}">+ Add Customer</button>
+      </div>
+      <div class="card">
+        <table>
+          <thead><tr><th>Full Name</th><th>Phone</th><th>Email</th><th>Gender</th><th>Loyalty Points</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr onClick="{{openDrawer}}"><td>Jane Doe</td><td>0917 555 2231</td><td>jane.doe@email.com</td><td>Female</td><td class="pts">142</td><td><span class="badge-success">Active</span></td></tr>
+            <tr onClick="{{openDrawer}}"><td>Marcus Vance</td><td>0918 221 0094</td><td>marcus.v@email.com</td><td>Male</td><td class="pts">58</td><td><span class="badge-success">Active</span></td></tr>
+            <tr onClick="{{openDrawer}}"><td>Priya Kapoor</td><td>0922 884 1120</td><td>—</td><td>Female</td><td class="pts">12</td><td><span class="badge-success">Active</span></td></tr>
+            <tr onClick="{{openDrawer}}"><td>Diego Santos</td><td>0933 410 7762</td><td>diego.s@email.com</td><td>Male</td><td class="pts">206</td><td><span class="badge-success">Active</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<sc-if value="{{showDrawer}}" hint-placeholder-val="{{false}}">
+<div class="drawer-overlay" onClick="{{closeDrawer}}"></div>
+<div class="drawer">
+  <div class="drawer-head"><b>Jane Doe</b><button class="icon-btn" onClick="{{closeDrawer}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="drawer-body">
+    <div class="stat3">
+      <div class="box"><div class="num">₱412.60</div><div class="lbl">Lifetime Spend</div></div>
+      <div class="box"><div class="num">31</div><div class="lbl">Orders Placed</div></div>
+      <div class="box"><div class="num">142</div><div class="lbl">Loyalty Points</div></div>
+    </div>
+    <div style="font-weight:700;font-size:13px;margin-bottom:6px;">Order History</div>
+    <div class="hist-row"><span>2026-11-05 · ORD-...0001</span><span>₱41.80</span></div>
+    <div class="hist-row"><span>2026-10-29 · ORD-...0088</span><span>₱12.25</span></div>
+    <div class="hist-row"><span>2026-10-21 · ORD-...0054</span><span>₱8.50</span></div>
+    <div class="hist-row"><span>2026-10-14 · ORD-...0029</span><span>₱22.00</span></div>
+    <button class="btn btn-outline" style="width:100%;margin-top:18px;">Edit Profile</button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{showAdd}}" hint-placeholder-val="{{false}}">
+<div class="drawer-overlay" onClick="{{closeAdd}}"></div>
+<div class="drawer">
+  <div class="drawer-head"><h2>Add Customer</h2><button class="icon-btn" onClick="{{closeAdd}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="drawer-body">
+    <div class="two-col">
+      <div class="frow"><label>First Name<span class="req">*</span></label><input class="input" placeholder="First name"></div>
+      <div class="frow"><label>Last Name<span class="req">*</span></label><input class="input" placeholder="Last name"></div>
+    </div>
+    <div class="two-col">
+      <div class="frow"><label>Phone<span class="req">*</span></label><input class="input" placeholder="09XX XXX XXXX"></div>
+      <div class="frow"><label>Gender<span class="req">*</span></label><select class="input"><option>Female</option><option>Male</option></select></div>
+    </div>
+    <div class="frow"><label>Email (optional)</label><input class="input" placeholder="name@email.com"></div>
+    <div class="frow"><label>Date of Birth (optional)</label><input class="input" type="date"></div>
+  </div>
+  <div class="drawer-actions">
+    <button class="btn btn-outline" onClick="{{closeAdd}}">Cancel</button>
+    <button class="btn btn-primary" onClick="{{closeAdd}}">Save Customer</button>
+  </div>
+</div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state;
+    const collapsed = !!st.navCollapsed;
+    return {
+      sidebarCls: collapsed ? 'collapsed' : '',
+      navCollapsed: collapsed,
+      navNotCollapsed: !collapsed,
+      toggleNav: () => this.setState({ navCollapsed: !collapsed }),
+      showDrawer: !!st.showDrawer,
+      openDrawer: () => this.setState({ showDrawer: true }),
+      closeDrawer: () => this.setState({ showDrawer: false }),
+      showAdd: !!st.showAdd,
+      openAdd: () => this.setState({ showAdd: true }),
+      closeAdd: () => this.setState({ showAdd: false }),
+      stop: (e) => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand Color Tokens */
+  --copper: #D97706;
+  --copper-dark: #B45309;
+  --copper-light: #FEF3C7;
+  --teal: #0F766E;
+  --teal-dark: #0D5C75;
+  --teal-light: #F0FDFA;
+  --bean: #4A2E18;
+  --slate-dark: #111827;
+  --slate-surface: #1F2937;
+  --canvas: #FAF8F5;
+  --border: #E7E5E4;
+
+  /* Warm Ambient Elevation Tokens */
+  --shadow-resting: 0 1px 3px rgba(74, 46, 24, 0.05), 0 4px 12px rgba(74, 46, 24, 0.04);
+  --shadow-floating: 0 4px 6px -1px rgba(74, 46, 24, 0.08), 0 12px 24px -4px rgba(74, 46, 24, 0.06);
+  --shadow-modal: 0 20px 30px -10px rgba(74, 46, 24, 0.18), 0 10px 15px -3px rgba(0, 0, 0, 0.10);
+}
+
+@layer base {
+  body {
+    background-color: var(--canvas);
+    color: #1c1917;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  /* Monospace tabular numerals for all financial and metric displays */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Tactile Button Physical Depression — Primary Copper */
+  .btn-tactile-copper {
+    background: linear-gradient(180deg, #F59E0B 0%, #D97706 60%, #B45309 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 2px 0 #9A3412, 0 4px 8px rgba(74, 46, 24, 0.25);
+    transition: all 75ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-tactile-copper:hover {
+    filter: brightness(1.04);
+  }
+
+  .btn-tactile-copper:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 #9A3412, inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Tactile Button Secondary — Deep Craft Teal */
+  .btn-tactile-teal {
+    background: linear-gradient(180deg, #14B8A6 0%, #0F766E 60%, #0D5C75 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 2px 0 #083344, 0 4px 8px rgba(15, 118, 110, 0.25);
+    transition: all 75ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-tactile-teal:hover {
+    filter: brightness(1.05);
+  }
+
+  .btn-tactile-teal:active {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 #083344, inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Soft UI Card */
+  .soft-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E7E5E4;
+    box-shadow: var(--shadow-resting);
+  }
+
+  .soft-card-floating {
+    background-color: #FFFFFF;
+    border: 1px solid #E7E5E4;
+    box-shadow: var(--shadow-floating);
+  }
+}
+
+/* Custom Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6D3D1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8A29E;
+}
+
+/* 80mm ESC/POS Thermal Receipt Print Isolation per ADR-011 */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #printable-receipt,
+  #printable-receipt * {
+    visibility: visible;
+  }
+
+  #printable-receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 76mm !important;
+    max-width: 76mm !important;
+    margin: 0 auto !important;
+    padding: 3mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+}
+
+/* Reduced Motion Compliance per ADR-012 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
